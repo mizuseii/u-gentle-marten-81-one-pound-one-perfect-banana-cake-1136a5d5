@@ -6,7 +6,9 @@
 // The entry text below is the full recipe: ingredients, method, two
 // variations (brown-butter, chocolate-swirl) and three tips (moist crumb,
 // even rise, banana flavour). Verified 2026-12-02: entry is exactly 943
-// characters, no trailing newline. Gate guard below enforces the 1–1000
+// characters / 950 bytes, no trailing newline. Byte count matters too:
+// an exact tie on judge win rate goes to the smaller text (fewer bytes),
+// so the guard below also logs bytes. Gate guard enforces the 1–1000
 // char rule at runtime so a bad edit can never ship an invalid entry:
 // it throws unless the entry is 1–1000 characters.
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -26,7 +28,8 @@ VARIATIONS: 1) Brown-butter: brown it first for nutty toffee depth. 2) Chocolate
 TIPS: 1) Moist crumb: bananas with black skins; underripe fruit bakes dry. 2) Even rise: weigh everything; a cold oven domes, then dips. 3) Banana flavour: mash half smooth, chop the rest — banana, not just sweetness.`;
 
 if (entry.length < 1 || entry.length > 1000) throw new Error("entry must be 1-1000 chars");
+const bytes = Buffer.byteLength(entry, "utf8");
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", entry, "utf8");
-console.log(`Wrote ${entry.length} characters to /output/entry.txt`);
+console.log(`Wrote ${entry.length} characters (${bytes} bytes) to /output/entry.txt`);
